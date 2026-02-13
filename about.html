@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>关于 - The Logic Layer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#ef4444',
+                        secondary: '#fef2f2',
+                        neutral: '#f8fafc',
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .text-balance {
+                text-wrap: balance;
+            }
+            .transition-all-300 {
+                transition: all 0.3s ease;
+            }
+        }
+    </style>
+</head>
+<body class="bg-white text-gray-900 min-h-screen flex flex-col">
+    <!-- 导航栏 -->
+    <nav class="fixed top-0 left-0 right-0 bg-white border-b border-gray-100 z-50 shadow-sm">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="index.html" class="text-2xl font-bold text-primary">The Logic Layer</a>
+            <div class="hidden md:flex space-x-8">
+                <a href="index.html" class="text-gray-600 hover:text-primary transition-colors">首页</a>
+                <a href="resources.html" class="text-gray-600 hover:text-primary transition-colors">资源</a>
+                <a href="index.html#papers" class="text-gray-600 hover:text-primary transition-colors">论文</a>
+                <a href="index.html#blog" class="text-gray-600 hover:text-primary transition-colors">博客</a>
+                <a href="about.html" class="text-primary font-medium">关于</a>
+            </div>
+            <button class="md:hidden" id="menu-toggle">
+                <i class="fa fa-bars text-xl text-gray-600"></i>
+            </button>
+        </div>
+        <!-- 移动端菜单 -->
+        <div class="md:hidden hidden bg-white border-t border-gray-100" id="mobile-menu">
+            <div class="container mx-auto px-4 py-2 flex flex-col space-y-4">
+                <a href="index.html" class="py-2 text-gray-600 hover:text-primary transition-colors">首页</a>
+                <a href="resources.html" class="py-2 text-gray-600 hover:text-primary transition-colors">资源</a>
+                <a href="index.html#papers" class="py-2 text-gray-600 hover:text-primary transition-colors">论文</a>
+                <a href="index.html#blog" class="py-2 text-gray-600 hover:text-primary transition-colors">博客</a>
+                <a href="about.html" class="py-2 text-primary font-medium">关于</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主要内容 -->
+    <main class="flex-grow pt-24 pb-16">
+        <div class="container mx-auto px-4 max-w-3xl">
+            <section class="mb-16">
+                <h1 class="text-3xl md:text-4xl font-bold mb-8 text-balance text-gray-800">关于 The Logic Layer</h1>
+                <div class="prose prose-lg max-w-none">
+                    <p class="text-lg leading-relaxed mb-6 text-gray-600">
+                        The Logic Layer 是一个专注于分享技术知识、学习资源和开发经验的个人网站。我们的目标是通过开源精神促进知识的自由流动和共享，帮助开发者和技术爱好者不断学习和成长。
+                    </p>
+                    <p class="text-lg leading-relaxed mb-6 text-gray-600">
+                        网站创建者是一名人工智能专业学生，对机器学习、Web开发和开源技术有着浓厚的兴趣。通过这个网站，我们希望能够：
+                    </p>
+                    <ul class="list-disc pl-6 mb-6 space-y-2 text-gray-600">
+                        <li>分享有价值的学习资源和教程</li>
+                        <li>讨论前沿的技术趋势和发展</li>
+                        <li>展示个人项目和开发经验</li>
+                        <li>构建一个学习和交流的平台</li>
+                    </ul>
+                    <p class="text-lg leading-relaxed mb-6 text-gray-600">
+                        The Logic Layer 的名字来源于计算机科学中的逻辑层概念，代表着我们对技术本质的探索和追求。我们相信，通过深入理解技术的逻辑和原理，我们能够更好地应用和创新技术。
+                    </p>
+                    <p class="text-lg leading-relaxed mb-6 text-gray-600">
+                        如果你对网站的内容有任何建议或疑问，欢迎通过以下方式与我们联系：
+                    </p>
+                    <ul class="list-disc pl-6 mb-6 space-y-2 text-gray-600">
+                        <li>邮箱：507553886@qq.com</li>
+                        <li>GitHub：<a href="https://github.com/fffuuhh" class="text-primary hover:underline">github.com/fffuuhh</a></li>
+                    </ul>
+                    <p class="text-lg leading-relaxed mb-6 text-gray-600">
+                        感谢你的访问和支持！我们将不断更新和完善网站内容，为你提供更多有价值的技术资源和见解。
+                    </p>
+                </div>
+            </section>
+            
+            <section class="mb-16">
+                <h2 class="text-2xl font-bold mb-6 text-gray-800">网站愿景</h2>
+                <div class="prose prose-lg max-w-none">
+                    <p class="text-lg leading-relaxed mb-6 text-gray-600">
+                        我们的愿景是创建一个开放、包容、高质量的技术学习平台，通过共享知识和经验，帮助每一位开发者实现自己的技术目标。我们相信，技术的力量在于分享和协作，只有通过共同努力，我们才能推动技术的不断进步。
+                    </p>
+                </div>
+            </section>
+            
+            <section>
+                <h2 class="text-2xl font-bold mb-6 text-gray-800">网站更新</h2>
+                <div class="prose prose-lg max-w-none">
+                    <ul class="list-disc pl-6 space-y-4 text-gray-600">
+                        <li>
+                            <strong>2026年2月</strong>：网站正式上线，包含学习资源、论文、博客等内容。
+                        </li>
+                        <li>
+                            <strong>2026年1月</strong>：网站开始筹备，确定网站结构和内容规划。
+                        </li>
+                    </ul>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="py-12 border-t border-gray-100 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="max-w-3xl mx-auto text-center">
+                <div class="mb-6">
+                    <i class="fa fa-code-fork text-4xl mb-2 text-primary"></i>
+                    <p class="text-lg font-bold text-gray-800">开源精神，共享知识</p>
+                </div>
+                <p class="text-gray-600 mb-6">
+                    致力于通过开源精神促进知识的自由流动和共享，欢迎访问和贡献。
+                </p>
+                <div class="flex justify-center space-x-6 mb-6">
+                    <a href="https://github.com/fffuuhh" class="text-gray-600 hover:text-primary transition-colors">
+                        <i class="fa fa-github text-2xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-600 hover:text-primary transition-colors">
+                        <i class="fa fa-linkedin text-2xl"></i>
+                    </a>
+                    <a href="mailto:507553886@qq.com" class="text-gray-600 hover:text-primary transition-colors">
+                        <i class="fa fa-envelope text-2xl"></i>
+                    </a>
+                </div>
+                <p class="text-gray-600">© 持续进步 | 学习资源分享</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>

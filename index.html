@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Logic Layer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#ef4444',
+                        secondary: '#fef2f2',
+                        neutral: '#f8fafc',
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .text-balance {
+                text-wrap: balance;
+            }
+            .transition-all-300 {
+                transition: all 0.3s ease;
+            }
+        }
+    </style>
+</head>
+<body class="bg-white text-gray-900">
+    <!-- 导航栏 -->
+    <nav class="fixed top-0 left-0 right-0 bg-white border-b border-gray-100 z-50 shadow-sm">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-primary">The Logic Layer</a>
+            <div class="hidden md:flex space-x-8">
+                <a href="#home" class="text-gray-600 hover:text-primary transition-colors">首页</a>
+                <a href="resources.html" class="text-gray-600 hover:text-primary transition-colors">资源</a>
+                <a href="#papers" class="text-gray-600 hover:text-primary transition-colors">论文</a>
+                <a href="#blog" class="text-gray-600 hover:text-primary transition-colors">博客</a>
+                <a href="about.html" class="text-gray-600 hover:text-primary transition-colors">关于</a>
+            </div>
+            <button class="md:hidden" id="menu-toggle">
+                <i class="fa fa-bars text-xl text-gray-600"></i>
+            </button>
+        </div>
+        <!-- 移动端菜单 -->
+        <div class="md:hidden hidden bg-white border-t border-gray-100" id="mobile-menu">
+            <div class="container mx-auto px-4 py-2 flex flex-col space-y-4">
+                <a href="#home" class="py-2 text-gray-600 hover:text-primary transition-colors">首页</a>
+                <a href="resources.html" class="py-2 text-gray-600 hover:text-primary transition-colors">资源</a>
+                <a href="#papers" class="py-2 text-gray-600 hover:text-primary transition-colors">论文</a>
+                <a href="#blog" class="py-2 text-gray-600 hover:text-primary transition-colors">博客</a>
+                <a href="about.html" class="py-2 text-gray-600 hover:text-primary transition-colors">关于</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 英雄区域 -->
+    <section id="home" class="pt-24 pb-16 bg-secondary">
+        <div class="container mx-auto px-4">
+            <div class="max-w-3xl mx-auto text-center">
+                <div class="mb-8">
+                    <i class="fa fa-code-fork text-6xl mb-4 text-primary"></i>
+                </div>
+                <h1 class="text-4xl md:text-6xl font-bold mb-8 text-gray-800">开源精神，共享知识</h1>
+                <p class="text-lg md:text-xl leading-relaxed mb-8 text-gray-600">
+                    这里是我分享学习笔记、教材和优质教程的地方，致力于通过开源精神促进知识的自由流动和共享。
+                </p>
+                <div class="flex flex-wrap justify-center gap-4">
+                    <a href="resources.html" class="px-6 py-3 bg-primary text-white rounded-lg hover:bg-blue-700 transition-colors">
+                        浏览资源
+                    </a>
+                    <a href="#blog" class="px-6 py-3 border border-primary text-primary rounded-lg hover:bg-primary hover:text-white transition-colors">
+                        阅读博客
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 资源预览部分 -->
+    <section id="resources" class="py-16">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold mb-12 text-center text-gray-800">学习资源</h2>
+            
+            <!-- 资源预览卡片 -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+                <!-- 资源卡片 1 -->
+                <div class="resource-card bg-white p-6 rounded-lg border border-gray-100 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="flex items-center mb-4">
+                        <i class="fa fa-file-text-o text-2xl mr-3 text-primary"></i>
+                        <h3 class="text-xl font-bold text-gray-800">Python 学习笔记</h3>
+                    </div>
+                    <p class="text-gray-600 mb-4">详细的 Python 编程语言学习笔记，包含基础语法、面向对象编程和常用库的使用。</p>
+                    <a href="resources.html" class="text-primary hover:underline inline-flex items-center">
+                        查看详情 <i class="fa fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+                
+                <!-- 资源卡片 2 - PDF教材 -->
+                <div class="resource-card bg-white p-6 rounded-lg border border-gray-100 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="flex items-center mb-4">
+                        <i class="fa fa-file-pdf-o text-2xl mr-3 text-primary"></i>
+                        <h3 class="text-xl font-bold text-gray-800">数据结构与算法 PDF</h3>
+                    </div>
+                    <p class="text-gray-600 mb-4">经典数据结构与算法教材 PDF，包含详细的原理讲解和代码实现。</p>
+                    <a href="resources.html" class="text-primary hover:underline inline-flex items-center">
+                        查看详情 <i class="fa fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+                
+                <!-- 资源卡片 3 - 代码文件 -->
+                <div class="resource-card bg-white p-6 rounded-lg border border-gray-100 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="flex items-center mb-4">
+                        <i class="fa fa-code text-2xl mr-3 text-primary"></i>
+                        <h3 class="text-xl font-bold text-gray-800">Python 项目代码</h3>
+                    </div>
+                    <p class="text-gray-600 mb-4">个人 Python 项目代码集合，包含数据分析、Web 开发和机器学习等多个领域的实践代码。</p>
+                    <a href="resources.html" class="text-primary hover:underline inline-flex items-center">
+                        查看详情 <i class="fa fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- 查看更多按钮 -->
+            <div class="text-center">
+                <a href="resources.html" class="px-8 py-3 bg-primary text-white rounded-lg hover:bg-red-700 transition-colors inline-block">
+                    查看更多资源
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 项目展示 -->
+    <section id="projects" class="py-16 bg-secondary">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold mb-12 text-center text-gray-800">项目展示</h2>
+            
+            <!-- 项目卡片网格 -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- 项目卡片 1 -->
+                <div class="project-card bg-white p-6 rounded-lg border border-gray-100 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="flex items-center mb-4">
+                        <i class="fa fa-code text-2xl mr-3 text-primary"></i>
+                        <h3 class="text-xl font-bold text-gray-800">智能问答系统</h3>
+                    </div>
+                    <p class="text-gray-600 mb-4">基于深度学习的智能问答系统，能够理解用户的问题并提供准确的回答，支持多种领域的知识查询。</p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="px-2 py-1 bg-gray-100 text-gray-800 text-sm rounded">Python</span>
+                        <span class="px-2 py-1 bg-gray-100 text-gray-800 text-sm rounded">TensorFlow</span>
+                        <span class="px-2 py-1 bg-gray-100 text-gray-800 text-sm rounded">NLP</span>
+                    </div>
+                    <a href="#" class="text-primary hover:underline inline-flex items-center">
+                        查看详情 <i class="fa fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+                
+                <!-- 项目卡片 2 -->
+                <div class="project-card bg-white p-6 rounded-lg border border-gray-100 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="flex items-center mb-4">
+                        <i class="fa fa-database text-2xl mr-3 text-primary"></i>
+                        <h3 class="text-xl font-bold text-gray-800">数据可视化平台</h3>
+                    </div>
+                    <p class="text-gray-600 mb-4">用于分析和可视化复杂数据集的Web平台，支持多种图表类型和交互式操作，帮助用户快速理解数据。</p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="px-2 py-1 bg-gray-100 text-gray-800 text-sm rounded">React</span>
+                        <span class="px-2 py-1 bg-gray-100 text-gray-800 text-sm rounded">D3.js</span>
+                        <span class="px-2 py-1 bg-gray-100 text-gray-800 text-sm rounded">Node.js</span>
+                    </div>
+                    <a href="#" class="text-primary hover:underline inline-flex items-center">
+                        查看详情 <i class="fa fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+                
+                <!-- 项目卡片 3 -->
+                <div class="project-card bg-white p-6 rounded-lg border border-gray-100 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="flex items-center mb-4">
+                        <i class="fa fa-robot text-2xl mr-3 text-primary"></i>
+                        <h3 class="text-xl font-bold text-gray-800">图像识别系统</h3>
+                    </div>
+                    <p class="text-gray-600 mb-4">基于卷积神经网络的图像识别系统，能够识别多种物体和场景，具有较高的准确率和实时性。</p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="px-2 py-1 bg-gray-100 text-gray-800 text-sm rounded">PyTorch</span>
+                        <span class="px-2 py-1 bg-gray-100 text-gray-800 text-sm rounded">OpenCV</span>
+                        <span class="px-2 py-1 bg-gray-100 text-gray-800 text-sm rounded">Flask</span>
+                    </div>
+                    <a href="#" class="text-primary hover:underline inline-flex items-center">
+                        查看详情 <i class="fa fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 论文板块 -->
+    <section id="papers" class="py-16">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold mb-12 text-center text-gray-800">推荐论文</h2>
+            
+            <!-- 论文卡片网格 -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+                <!-- 论文卡片 1 -->
+                <div class="paper-card bg-white p-6 rounded-lg border border-gray-100 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="flex items-center mb-4">
+                        <i class="fa fa-file-pdf-o text-2xl mr-3 text-primary"></i>
+                        <h3 class="text-xl font-bold text-gray-800">Attention Is All You Need</h3>
+                    </div>
+                    <p class="text-gray-600 mb-2">Google Brain, 2017</p>
+                    <p class="text-gray-600 mb-4">提出了Transformer架构，彻底改变了NLP领域，为现代大型语言模型奠定了基础。</p>
+                    <a href="papers/nlp-paper.html" class="text-primary hover:underline inline-flex items-center">
+                        阅读论文 <i class="fa fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+                
+                <!-- 论文卡片 2 -->
+                <div class="paper-card bg-white p-6 rounded-lg border border-gray-100 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="flex items-center mb-4">
+                        <i class="fa fa-file-pdf-o text-2xl mr-3 text-primary"></i>
+                        <h3 class="text-xl font-bold text-gray-800">Deep Residual Learning for Image Recognition</h3>
+                    </div>
+                    <p class="text-gray-600 mb-2">Microsoft Research, 2016</p>
+                    <p class="text-gray-600 mb-4">提出了ResNet架构，通过残差连接解决了深度神经网络训练困难的问题，推动了计算机视觉的发展。</p>
+                    <a href="papers/deep-learning-paper.html" class="text-primary hover:underline inline-flex items-center">
+                        阅读论文 <i class="fa fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+                
+                <!-- 论文卡片 3 -->
+                <div class="paper-card bg-white p-6 rounded-lg border border-gray-100 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="flex items-center mb-4">
+                        <i class="fa fa-file-pdf-o text-2xl mr-3 text-primary"></i>
+                        <h3 class="text-xl font-bold text-gray-800">Generative Adversarial Networks</h3>
+                    </div>
+                    <p class="text-gray-600 mb-2">University of Montreal, 2014</p>
+                    <p class="text-gray-600 mb-4">提出了GANs架构，通过生成器和判别器的对抗训练，实现了高质量的生成模型，在图像生成等领域取得了突破性成果。</p>
+                    <a href="papers/machine-learning-paper.html" class="text-primary hover:underline inline-flex items-center">
+                        阅读论文 <i class="fa fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 博客文章列表 -->
+    <section id="blog" class="py-16 bg-secondary">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold mb-12 text-center text-gray-800">技术博客</h2>
+            
+            <!-- 博客卡片网格 -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+                <!-- 博客卡片 1 -->
+                <div class="blog-card bg-white p-6 rounded-lg border border-gray-100 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="flex items-center mb-4">
+                        <i class="fa fa-code text-2xl mr-3 text-primary"></i>
+                        <h3 class="text-xl font-bold text-gray-800">前端开发的未来趋势</h3>
+                    </div>
+                    <p class="text-gray-600 mb-4">探索前端开发领域的最新趋势，包括AI辅助开发、现代框架演进、服务端渲染、边缘计算以及响应式设计的新挑战。本文深入分析这些趋势如何改变前端开发实践。</p>
+                    <a href="blog/web-dev-trends.html" class="text-primary hover:underline inline-flex items-center">
+                        阅读全文 <i class="fa fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+                
+                <!-- 博客卡片 2 -->
+                <div class="blog-card bg-white p-6 rounded-lg border border-gray-100 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="flex items-center mb-4">
+                        <i class="fa fa-laptop text-2xl mr-3 text-primary"></i>
+                        <h3 class="text-xl font-bold text-gray-800">机器学习入门指南</h3>
+                    </div>
+                    <p class="text-gray-600 mb-4">从基础概念到实践应用，全面介绍机器学习的核心原理。包括监督学习、无监督学习、强化学习等类型，以及数据预处理、模型训练、评估和部署的完整流程。</p>
+                    <a href="blog/machine-learning-basics.html" class="text-primary hover:underline inline-flex items-center">
+                        阅读全文 <i class="fa fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+                
+                <!-- 博客卡片 3 -->
+                <div class="blog-card bg-white p-6 rounded-lg border border-gray-100 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="flex items-center mb-4">
+                        <i class="fa fa-database text-2xl mr-3 text-primary"></i>
+                        <h3 class="text-xl font-bold text-gray-800">Python编程进阶技巧</h3>
+                    </div>
+                    <p class="text-gray-600 mb-4">掌握Python高级特性，提升代码质量和开发效率。包括列表推导式、生成器、装饰器、上下文管理器、多线程和多进程等高级概念的实际应用。</p>
+                    <a href="blog/python-advanced-tips.html" class="text-primary hover:underline inline-flex items-center">
+                        阅读全文 <i class="fa fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+                
+                <!-- 博客卡片 4 -->
+                <div class="blog-card bg-white p-6 rounded-lg border border-gray-100 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="flex items-center mb-4">
+                        <i class="fa fa-cloud text-2xl mr-3 text-primary"></i>
+                        <h3 class="text-xl font-bold text-gray-800">Linux系统管理实用指南</h3>
+                    </div>
+                    <p class="text-gray-600 mb-4">精通Linux命令行操作，提高系统管理效率。包括文件系统管理、进程控制、网络配置、安全加固、性能优化等实用技能，适合开发人员和系统管理员。</p>
+                    <a href="blog/linux-command-line.html" class="text-primary hover:underline inline-flex items-center">
+                        阅读全文 <i class="fa fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="py-12 border-t border-gray-100 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="max-w-3xl mx-auto text-center">
+                <div class="mb-6">
+                    <i class="fa fa-code-fork text-4xl mb-2 text-primary"></i>
+                    <p class="text-lg font-bold text-gray-800">开源精神，共享知识</p>
+                </div>
+                <p class="text-gray-600 mb-6">
+                    致力于通过开源精神促进知识的自由流动和共享，欢迎访问和贡献。
+                </p>
+                <div class="flex justify-center space-x-6 mb-6">
+                    <a href="#" class="text-gray-600 hover:text-primary transition-colors">
+                        <i class="fa fa-github text-2xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-600 hover:text-primary transition-colors">
+                        <i class="fa fa-twitter text-2xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-600 hover:text-primary transition-colors">
+                        <i class="fa fa-linkedin text-2xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-600 hover:text-primary transition-colors">
+                        <i class="fa fa-envelope text-2xl"></i>
+                    </a>
+                </div>
+                <p class="text-gray-600">© 持续进步 | 学习资源分享</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

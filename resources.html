@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Logic Layer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#ef4444',
+                        secondary: '#fef2f2',
+                        neutral: '#f8fafc',
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .text-balance {
+                text-wrap: balance;
+            }
+            .transition-all-300 {
+                transition: all 0.3s ease;
+            }
+        }
+    </style>
+</head>
+<body class="bg-white text-gray-900">
+    <!-- 导航栏 -->
+    <nav class="fixed top-0 left-0 right-0 bg-white border-b border-gray-100 z-50 shadow-sm">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="index.html" class="text-2xl font-bold text-primary">The Logic Layer</a>
+            <div class="hidden md:flex space-x-8">
+                <a href="index.html" class="text-gray-600 hover:text-primary transition-colors">首页</a>
+                <a href="resources.html" class="text-primary font-medium">资源</a>
+                <a href="index.html#papers" class="text-gray-600 hover:text-primary transition-colors">论文</a>
+                <a href="index.html#blog" class="text-gray-600 hover:text-primary transition-colors">博客</a>
+                <a href="about.html" class="text-gray-600 hover:text-primary transition-colors">关于</a>
+            </div>
+            <button class="md:hidden" id="menu-toggle">
+                <i class="fa fa-bars text-xl text-gray-600"></i>
+            </button>
+        </div>
+        <!-- 移动端菜单 -->
+        <div class="md:hidden hidden bg-white border-t border-gray-100" id="mobile-menu">
+            <div class="container mx-auto px-4 py-2 flex flex-col space-y-4">
+                <a href="index.html" class="py-2 text-gray-600 hover:text-primary transition-colors">首页</a>
+                <a href="resources.html" class="py-2 text-primary font-medium">资源</a>
+                <a href="index.html#papers" class="py-2 text-gray-600 hover:text-primary transition-colors">论文</a>
+                <a href="index.html#blog" class="py-2 text-gray-600 hover:text-primary transition-colors">博客</a>
+                <a href="about.html" class="py-2 text-gray-600 hover:text-primary transition-colors">关于</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 资源部分 -->
+    <section class="pt-24 pb-16">
+        <div class="container mx-auto px-4">
+            <div class="max-w-3xl mx-auto text-center mb-12">
+                <h1 class="text-3xl md:text-5xl font-bold mb-4 text-gray-800">学习资源</h1>
+                <p class="text-lg text-gray-600">
+                    这里是我收集和整理的学习资源，包括笔记、教材、教程和优质网站，希望能对您的学习有所帮助。
+                </p>
+            </div>
+            
+            <!-- 资源分类标签 -->
+            <div class="flex flex-wrap justify-center gap-4 mb-12">
+                <button class="resource-tab active px-4 py-2 border border-primary text-primary hover:bg-primary hover:text-white transition-colors" data-tab="all">
+                    全部
+                </button>
+                <button class="resource-tab px-4 py-2 border border-primary text-primary hover:bg-primary hover:text-white transition-colors" data-tab="notes">
+                    笔记
+                </button>
+                <button class="resource-tab px-4 py-2 border border-primary text-primary hover:bg-primary hover:text-white transition-colors" data-tab="textbooks">
+                    教材
+                </button>
+                <button class="resource-tab px-4 py-2 border border-primary text-primary hover:bg-primary hover:text-white transition-colors" data-tab="code">
+                    代码
+                </button>
+                <button class="resource-tab px-4 py-2 border border-primary text-primary hover:bg-primary hover:text-white transition-colors" data-tab="tutorials">
+                    教程
+                </button>
+                <button class="resource-tab px-4 py-2 border border-primary text-primary hover:bg-primary hover:text-white transition-colors" data-tab="websites">
+                    网站
+                </button>
+            </div>
+            
+            <!-- 资源卡片网格 -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- 资源卡片 1 -->
+                <div class="resource-card bg-white p-6 rounded-lg border border-gray-100 shadow-sm hover:shadow-md transition-shadow" data-category="notes">
+                    <div class="flex items-center mb-4">
+                        <i class="fa fa-file-text-o text-2xl mr-3 text-primary"></i>
+                        <h3 class="text-xl font-bold text-gray-800">Python 学习笔记</h3>
+                    </div>
+                    <p class="text-gray-600 mb-4">详细的 Python 编程语言学习笔记，包含基础语法、面向对象编程和常用库的使用。</p>
+                    <a href="notes/python-notes.html" class="text-primary hover:underline inline-flex items-center">
+                        查看详情 <i class="fa fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+                
+                <!-- 资源卡片 2 - PDF教材 -->
+                <div class="resource-card bg-white p-6 rounded-lg border border-gray-100 shadow-sm hover:shadow-md transition-shadow" data-category="textbooks">
+                    <div class="flex items-center mb-4">
+                        <i class="fa fa-file-pdf-o text-2xl mr-3 text-primary"></i>
+                        <h3 class="text-xl font-bold text-gray-800">数据结构与算法 PDF</h3>
+                    </div>
+                    <p class="text-gray-600 mb-4">经典数据结构与算法教材 PDF，包含详细的原理讲解和代码实现。</p>
+                    <a href="#" class="text-primary hover:underline inline-flex items-center">
+                        下载 PDF <i class="fa fa-download ml-2"></i>
+                    </a>
+                </div>
+                
+                <!-- 资源卡片 3 -->
+                <div class="resource-card bg-white p-6 rounded-lg border border-gray-100 shadow-sm hover:shadow-md transition-shadow" data-category="tutorials">
+                    <div class="flex items-center mb-4">
+                        <i class="fa fa-graduation-cap text-2xl mr-3 text-primary"></i>
+                        <h3 class="text-xl font-bold text-gray-800">Web 开发教程</h3>
+                    </div>
+                    <p class="text-gray-600 mb-4">从前端到后端的完整 Web 开发教程，涵盖 HTML、CSS、JavaScript 和服务器端编程。</p>
+                    <a href="tutorials/web-dev.html" class="text-primary hover:underline inline-flex items-center">
+                        查看详情 <i class="fa fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+                
+                <!-- 资源卡片 4 -->
+                <div class="resource-card bg-white p-6 rounded-lg border border-gray-100 shadow-sm hover:shadow-md transition-shadow" data-category="websites">
+                    <div class="flex items-center mb-4">
+                        <i class="fa fa-globe text-2xl mr-3 text-primary"></i>
+                        <h3 class="text-xl font-bold text-gray-800">优质学习网站</h3>
+                    </div>
+                    <p class="text-gray-600 mb-4">收集整理的优质学习网站，包括在线课程平台、编程练习网站和技术博客等。</p>
+                    <a href="websites/learning-websites.html" class="text-primary hover:underline inline-flex items-center">
+                        查看详情 <i class="fa fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+                
+                <!-- 资源卡片 5 -->
+                <div class="resource-card bg-white p-6 rounded-lg border border-gray-100 shadow-sm hover:shadow-md transition-shadow" data-category="notes">
+                    <div class="flex items-center mb-4">
+                        <i class="fa fa-file-text-o text-2xl mr-3 text-primary"></i>
+                        <h3 class="text-xl font-bold text-gray-800">机器学习笔记</h3>
+                    </div>
+                    <p class="text-gray-600 mb-4">机器学习基础概念和算法的学习笔记，包含数学基础、模型训练和评估方法。</p>
+                    <a href="notes/machine-learning-notes.html" class="text-primary hover:underline inline-flex items-center">
+                        查看详情 <i class="fa fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+                
+                <!-- 资源卡片 6 - 代码文件 -->
+                <div class="resource-card bg-white p-6 rounded-lg border border-gray-100 shadow-sm hover:shadow-md transition-shadow" data-category="code">
+                    <div class="flex items-center mb-4">
+                        <i class="fa fa-code text-2xl mr-3 text-primary"></i>
+                        <h3 class="text-xl font-bold text-gray-800">Python 项目代码</h3>
+                    </div>
+                    <p class="text-gray-600 mb-4">个人 Python 项目代码集合，包含数据分析、Web 开发和机器学习等多个领域的实践代码。</p>
+                    <a href="#" class="text-primary hover:underline inline-flex items-center">
+                        查看代码 <i class="fa fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+                
+                <!-- 资源卡片 7 - PDF教材 -->
+                <div class="resource-card bg-white p-6 rounded-lg border border-gray-100 shadow-sm hover:shadow-md transition-shadow" data-category="textbooks">
+                    <div class="flex items-center mb-4">
+                        <i class="fa fa-file-pdf-o text-2xl mr-3 text-primary"></i>
+                        <h3 class="text-xl font-bold text-gray-800">计算机网络 PDF</h3>
+                    </div>
+                    <p class="text-gray-600 mb-4">计算机网络基础概念和协议的 PDF 教材，包含 OSI 模型、TCP/IP 协议栈等内容。</p>
+                    <a href="#" class="text-primary hover:underline inline-flex items-center">
+                        下载 PDF <i class="fa fa-download ml-2"></i>
+                    </a>
+                </div>
+                
+                <!-- 资源卡片 8 - 代码文件 -->
+                <div class="resource-card bg-white p-6 rounded-lg border border-gray-100 shadow-sm hover:shadow-md transition-shadow" data-category="code">
+                    <div class="flex items-center mb-4">
+                        <i class="fa fa-code text-2xl mr-3 text-primary"></i>
+                        <h3 class="text-xl font-bold text-gray-800">前端开发代码</h3>
+                    </div>
+                    <p class="text-gray-600 mb-4">个人前端开发项目代码，包含 React、Vue 和原生 JavaScript 等多个框架的实践代码。</p>
+                    <a href="#" class="text-primary hover:underline inline-flex items-center">
+                        查看代码 <i class="fa fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+                
+                <!-- 资源卡片 9 -->
+                <div class="resource-card bg-white p-6 rounded-lg border border-gray-100 shadow-sm hover:shadow-md transition-shadow" data-category="notes">
+                    <div class="flex items-center mb-4">
+                        <i class="fa fa-file-text-o text-2xl mr-3 text-primary"></i>
+                        <h3 class="text-xl font-bold text-gray-800">数据库系统笔记</h3>
+                    </div>
+                    <p class="text-gray-600 mb-4">数据库系统原理和 SQL 语言的学习笔记，包含关系型数据库和 NoSQL 数据库的对比。</p>
+                    <a href="notes/database-notes.html" class="text-primary hover:underline inline-flex items-center">
+                        查看详情 <i class="fa fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+                
+                <!-- 资源卡片 10 - 代码文件 -->
+                <div class="resource-card bg-white p-6 rounded-lg border border-gray-100 shadow-sm hover:shadow-md transition-shadow" data-category="code">
+                    <div class="flex items-center mb-4">
+                        <i class="fa fa-code text-2xl mr-3 text-primary"></i>
+                        <h3 class="text-xl font-bold text-gray-800">机器学习项目代码</h3>
+                    </div>
+                    <p class="text-gray-600 mb-4">个人机器学习项目代码，包含分类、回归、聚类等多种算法的实现和应用。</p>
+                    <a href="#" class="text-primary hover:underline inline-flex items-center">
+                        查看代码 <i class="fa fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+                
+                <!-- 资源卡片 11 - PDF教材 -->
+                <div class="resource-card bg-white p-6 rounded-lg border border-gray-100 shadow-sm hover:shadow-md transition-shadow" data-category="textbooks">
+                    <div class="flex items-center mb-4">
+                        <i class="fa fa-file-pdf-o text-2xl mr-3 text-primary"></i>
+                        <h3 class="text-xl font-bold text-gray-800">机器学习 PDF</h3>
+                    </div>
+                    <p class="text-gray-600 mb-4">机器学习经典教材 PDF，包含算法原理、模型训练和实践应用等内容。</p>
+                    <a href="#" class="text-primary hover:underline inline-flex items-center">
+                        下载 PDF <i class="fa fa-download ml-2"></i>
+                    </a>
+                </div>
+                
+                <!-- 资源卡片 12 -->
+                <div class="resource-card bg-white p-6 rounded-lg border border-gray-100 shadow-sm hover:shadow-md transition-shadow" data-category="tutorials">
+                    <div class="flex items-center mb-4">
+                        <i class="fa fa-graduation-cap text-2xl mr-3 text-primary"></i>
+                        <h3 class="text-xl font-bold text-gray-800">Linux 命令行教程</h3>
+                    </div>
+                    <p class="text-gray-600 mb-4">Linux 命令行操作的详细教程，从基础命令到 shell 脚本编程的全面讲解。</p>
+                    <a href="tutorials/linux-tutorial.html" class="text-primary hover:underline inline-flex items-center">
+                        查看详情 <i class="fa fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="py-12 border-t border-gray-100 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="max-w-3xl mx-auto text-center">
+                <div class="mb-6">
+                    <i class="fa fa-code-fork text-4xl mb-2 text-primary"></i>
+                    <p class="text-lg font-bold text-gray-800">开源精神，共享知识</p>
+                </div>
+                <p class="text-gray-600 mb-6">
+                    致力于通过开源精神促进知识的自由流动和共享，欢迎访问和贡献。
+                </p>
+                <div class="flex justify-center space-x-6 mb-6">
+                    <a href="#" class="text-gray-600 hover:text-primary transition-colors">
+                        <i class="fa fa-github text-2xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-600 hover:text-primary transition-colors">
+                        <i class="fa fa-twitter text-2xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-600 hover:text-primary transition-colors">
+                        <i class="fa fa-linkedin text-2xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-600 hover:text-primary transition-colors">
+                        <i class="fa fa-envelope text-2xl"></i>
+                    </a>
+                </div>
+                <p class="text-gray-600">© 持续进步 | 学习资源分享</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
